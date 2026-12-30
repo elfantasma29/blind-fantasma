@@ -387,6 +387,28 @@
       flex-wrap: wrap;
     }
 
+    /* Dedicated full-page detail views (hides main page completely) */
+    #vista-principal[hidden],
+    .detail-view[hidden] { display: none !important; }
+    .detail-view {
+      scroll-margin-top: 5.5rem;
+      padding-block: clamp(2.25rem, 5vw, 3.75rem);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      min-height: 60vh;
+    }
+    .detail-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .detail-view .course-panel {
+      margin-top: 0;
+    }
+
     /* Expandable full course panel (hidden until user clicks "Abrir más información") */
     .course-panel {
       margin-top: 2rem;
@@ -530,7 +552,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio">
+      <a class="brand" href="#inicio" id="brand-home">
         <span class="brand-mark" aria-hidden="true">BF</span>
         <span>blindfantasma.com</span>
       </a>
@@ -554,6 +576,7 @@
   </header>
 
   <main id="contenido-principal" tabindex="-1">
+    <div id="vista-principal">
     <!-- 1. INICIO: RESUMEN DEL CURSO ACTUAL + BOTÓN "ABRIR MÁS INFORMACIÓN" -->
     <section id="inicio" class="hero" aria-labelledby="h-inicio">
       <div class="container">
@@ -581,9 +604,9 @@
             </div>
 
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="btn-abrir-curso" aria-expanded="false" aria-controls="panel-curso-ia">
+              <a class="btn btn-primary" id="btn-abrir-curso" href="#curso-ia" data-open-view="vista-curso-ia">
                 Abrir más información
-              </button>
+              </a>
               <a class="btn btn-emerald" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
                 Ir al grupo de WhatsApp
               </a>
@@ -601,99 +624,6 @@
           </div>
         </div>
 
-        <!-- PANEL DETALLADO DEL CURSO: SOLO SE MUESTRA AL PULSAR "ABRIR MÁS INFORMACIÓN" -->
-        <article id="panel-curso-ia" class="course-panel" aria-labelledby="h-panel-ia" tabindex="-1" hidden>
-          <div class="panel-header">
-            <div>
-              <span class="pill pill-blue" style="margin-bottom: 0.5rem;">Información completa del curso · Enfoque Android</span>
-              <h2 id="h-panel-ia" style="margin-bottom: 0.25rem;">Inteligencia Artificial aplicada (Todo en uno)</h2>
-              <p class="muted" style="margin: 0;">Inscripciones del 22 de diciembre al 2 de enero · Inicio: lunes 4 de enero, de 2:00 a 4:00 p. m., horario de México · Pago único: $400 MXN o $20 USD.</p>
-            </div>
-            <button type="button" class="ctrl-btn" id="btn-cerrar-curso">Cerrar información</button>
-          </div>
-
-          <p>
-            Este es el primer curso de la plataforma oficial <strong>blindfantasma.com</strong>. En lugar de dividir los temas en talleres sueltos, reúne en un solo programa ordenado las áreas más útiles de la inteligencia artificial aplicada, con ejemplos cotidianos, participación dinámica y <strong>suscripciones de apoyo de las herramientas de IA</strong> para realizar demostraciones reales durante las clases.
-          </p>
-          <p class="muted">
-            ¿No alcanzaste a inscribirte en esta ocasión? No te preocupes: más adelante abriremos nuevas fechas de este mismo curso.
-          </p>
-
-          <div class="grid-2" style="margin-top: 1.25rem;">
-            <div class="card" style="box-shadow: none;">
-              <h3>1. Edición y producción multimedia con Gemini 4</h3>
-              <ul class="clean-list">
-                <li>Comerciales y anuncios completos, radionovelas y series de audio.</li>
-                <li>Voces propias o sintéticas, música con IA y audiodescripción.</li>
-                <li>Contenido para YouTube y preparación para monetizar.</li>
-              </ul>
-            </div>
-
-            <div class="card" style="box-shadow: none;">
-              <h3>2. Programación paso a paso con IA</h3>
-              <ul class="clean-list">
-                <li>Aplicaciones, páginas web y complementos para lectores de pantalla.</li>
-                <li>Trabajo ordenado dentro del entorno, límites claros y modularización de archivos.</li>
-              </ul>
-            </div>
-
-            <div class="card" style="box-shadow: none;">
-              <h3>3. Multiagentes y flujo organizado</h3>
-              <ul class="clean-list">
-                <li>Coordinación de Claude y Gemini 4 con múltiples agentes en paralelo.</li>
-                <li>Uso práctico de habilidades, conectores y proyectos.</li>
-              </ul>
-            </div>
-
-            <div class="card" style="box-shadow: none;">
-              <h3>4. Servidor VPS, n8n y chatbot de WhatsApp</h3>
-              <ul class="clean-list">
-                <li>Registro de dominio, configuración de servidor VPS, backend y APIs.</li>
-                <li>n8n conectado a base de datos de catálogo y chatbot con IA.</li>
-                <li>Prueba final en un servidor VPS real contratado específicamente para el curso.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="callout amber">
-            <strong>Transparencia sobre la programación:</strong> no prometemos que saldrás como programador profesional ni que dominarás el código de la nada en unos días. Aprenderás poco a poco con ayuda de la IA, comprendiendo cada concepto para saber pedir y revisar lo que construyes.
-          </div>
-
-          <p>
-            <strong>Todo lo que incluye tu inscripción:</strong> clases en vivo enfocadas en Android y 100% accesibles con lector de pantalla, grabaciones, tutoriales, materiales descargables, explicaciones detalladas en audio, chat privado de apoyo posterior al curso y llamadas cortas de refuerzo si realmente lo necesitas.
-          </p>
-
-          <div style="margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--border);">
-            <h3>Escucha la demostración real (6:26)</h3>
-            <p class="muted">
-              Este comercial se armó con el mismo método que aprenderás en el curso. En la versión publicada en GitHub Pages también incluiremos el enlace o reproductor de audio directo MP3.
-            </p>
-            <div class="video-frame">
-              <iframe
-                src="https://www.youtube.com/embed/zORiLo3R1Tg"
-                title="Demostración de audio del curso de Inteligencia Artificial aplicada (6:26)"
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <details class="accordion" style="margin-top: 1rem;">
-              <summary>Ver resumen del contenido del comercial</summary>
-              <div class="accordion-body">
-                <p style="margin: 0;">
-                  Explica cómo cada voz, filtro, efecto en estéreo y música se produjeron con el método del curso; incluye una demostración de 35 segundos en cabina, la explicación honesta de programación con IA, un ejemplo de multiagentes en paralelo, VPS, n8n y chatbot de WhatsApp, y cierra con fechas y costo ($400 MXN / $20 USD pago único).
-                </p>
-              </div>
-            </details>
-          </div>
-
-          <div class="btn-row">
-            <a class="btn btn-primary" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
-              Inscribirme en el grupo de WhatsApp ($400 MXN / $20 USD)
-            </a>
-            <button type="button" class="btn btn-ghost" id="btn-cerrar-curso-abajo">Cerrar información</button>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -783,34 +713,25 @@
           <article class="card">
             <h3>Uso básico de Android, lector de pantalla y apps diarias</h3>
             <p class="muted">Aprende a moverte en tu teléfono Android con total independencia.</p>
-            <details class="accordion" style="margin-bottom: 0;">
-              <summary>Abrir más información</summary>
-              <div class="accordion-body">
-                <p style="margin: 0;">Configuración del lector de pantalla, gestos esenciales, manejo de aplicaciones cotidianas (banca móvil, mensajería, trámites), instalación y gestión correcta de apps, y limpieza adecuada de archivos innecesarios sin borrar lo importante.</p>
-              </div>
-            </details>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <a class="btn btn-ghost" href="#curso-android" data-open-view="vista-curso-android">Abrir más información</a>
+            </div>
           </article>
 
           <article class="card">
             <h3>Creación de páginas web</h3>
             <p class="muted">Construye y publica tu propio sitio web paso a paso.</p>
-            <details class="accordion" style="margin-bottom: 0;">
-              <summary>Abrir más información</summary>
-              <div class="accordion-body">
-                <p style="margin: 0;">Cómo organizar secciones, lograr un diseño agradable para visitantes visuales y accesible para lectores de pantalla, y publicar tu página en internet para un proyecto personal, portafolio o negocio pequeño.</p>
-              </div>
-            </details>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <a class="btn btn-ghost" href="#curso-web" data-open-view="vista-curso-web">Abrir más información</a>
+            </div>
           </article>
 
           <article class="card">
             <h3>Edición de audio y video en Android</h3>
             <p class="muted">Produce y deja listos tus contenidos directo desde el celular.</p>
-            <details class="accordion" style="margin-bottom: 0;">
-              <summary>Abrir más información</summary>
-              <div class="accordion-body">
-                <p style="margin: 0;">Flujos y herramientas accesibles en Android para grabar, cortar, limpiar ruido, mezclar voces y música, y preparar audios o videos listos para compartir o subir a redes y YouTube.</p>
-              </div>
-            </details>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <a class="btn btn-ghost" href="#curso-audio" data-open-view="vista-curso-audio">Abrir más información</a>
+            </div>
           </article>
         </div>
       </div>
@@ -941,6 +862,229 @@
         </div>
       </div>
     </section>
+    </div><!-- /#vista-principal -->
+
+    <!-- APARTADO DEDICADO: CURSO ACTUAL DE INTELIGENCIA ARTIFICIAL -->
+    <section id="vista-curso-ia" class="detail-view" aria-labelledby="h-panel-ia" tabindex="-1" hidden>
+      <div class="container">
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-ghost" data-close-view>← Volver a la página principal</button>
+          <span class="pill pill-amber" style="margin-bottom: 0;">Apartado del curso actual</span>
+        </div>
+        <!-- PANEL DETALLADO DEL CURSO: SOLO SE MUESTRA AL PULSAR "ABRIR MÁS INFORMACIÓN" -->
+        <article id="panel-curso-ia" class="course-panel" aria-labelledby="h-panel-ia">
+          <div class="panel-header">
+            <div>
+              <span class="pill pill-blue" style="margin-bottom: 0.5rem;">Información completa del curso · Enfoque Android</span>
+              <h2 id="h-panel-ia" style="margin-bottom: 0.25rem;">Inteligencia Artificial aplicada (Todo en uno)</h2>
+              <p class="muted" style="margin: 0;">Inscripciones del 22 de diciembre al 2 de enero · Inicio: lunes 4 de enero, de 2:00 a 4:00 p. m., horario de México · Pago único: $400 MXN o $20 USD.</p>
+            </div>
+            <button type="button" class="ctrl-btn" data-close-view>Volver al inicio</button>
+          </div>
+
+          <p>
+            Este es el primer curso de la plataforma oficial <strong>blindfantasma.com</strong>. En lugar de dividir los temas en talleres sueltos, reúne en un solo programa ordenado las áreas más útiles de la inteligencia artificial aplicada, con ejemplos cotidianos, participación dinámica y <strong>suscripciones de apoyo de las herramientas de IA</strong> para realizar demostraciones reales durante las clases.
+          </p>
+          <p class="muted">
+            ¿No alcanzaste a inscribirte en esta ocasión? No te preocupes: más adelante abriremos nuevas fechas de este mismo curso.
+          </p>
+
+          <div class="grid-2" style="margin-top: 1.25rem;">
+            <div class="card" style="box-shadow: none;">
+              <h3>1. Edición y producción multimedia con Gemini 4</h3>
+              <ul class="clean-list">
+                <li>Comerciales y anuncios completos, radionovelas y series de audio.</li>
+                <li>Voces propias o sintéticas, música con IA y audiodescripción.</li>
+                <li>Contenido para YouTube y preparación para monetizar.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>2. Programación paso a paso con IA</h3>
+              <ul class="clean-list">
+                <li>Aplicaciones, páginas web y complementos para lectores de pantalla.</li>
+                <li>Trabajo ordenado dentro del entorno, límites claros y modularización de archivos.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>3. Multiagentes y flujo organizado</h3>
+              <ul class="clean-list">
+                <li>Coordinación de Claude y Gemini 4 con múltiples agentes en paralelo.</li>
+                <li>Uso práctico de habilidades, conectores y proyectos.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>4. Servidor VPS, n8n y chatbot de WhatsApp</h3>
+              <ul class="clean-list">
+                <li>Registro de dominio, configuración de servidor VPS, backend y APIs.</li>
+                <li>n8n conectado a base de datos de catálogo y chatbot con IA.</li>
+                <li>Prueba final en un servidor VPS real contratado específicamente para el curso.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout amber">
+            <strong>Transparencia sobre la programación:</strong> no prometemos que saldrás como programador profesional ni que dominarás el código de la nada en unos días. Aprenderás poco a poco con ayuda de la IA, comprendiendo cada concepto para saber pedir y revisar lo que construyes.
+          </div>
+
+          <p>
+            <strong>Todo lo que incluye tu inscripción:</strong> clases en vivo enfocadas en Android y 100% accesibles con lector de pantalla, grabaciones, tutoriales, materiales descargables, explicaciones detalladas en audio, chat privado de apoyo posterior al curso y llamadas cortas de refuerzo si realmente lo necesitas.
+          </p>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--border);">
+            <h3>Escucha la demostración real (6:26)</h3>
+            <p class="muted">
+              Este comercial se armó con el mismo método que aprenderás en el curso. En la versión publicada en GitHub Pages también incluiremos el enlace o reproductor de audio directo MP3.
+            </p>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/zORiLo3R1Tg"
+                title="Demostración de audio del curso de Inteligencia Artificial aplicada (6:26)"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <details class="accordion" style="margin-top: 1rem;">
+              <summary>Ver resumen del contenido del comercial</summary>
+              <div class="accordion-body">
+                <p style="margin: 0;">
+                  Explica cómo cada voz, filtro, efecto en estéreo y música se produjeron con el método del curso; incluye una demostración de 35 segundos en cabina, la explicación honesta de programación con IA, un ejemplo de multiagentes en paralelo, VPS, n8n y chatbot de WhatsApp, y cierra con fechas y costo ($400 MXN / $20 USD pago único).
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+              Inscribirme en el grupo de WhatsApp ($400 MXN / $20 USD)
+            </a>
+            <button type="button" class="btn btn-ghost" data-close-view>Volver al inicio</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- APARTADO DEDICADO: USO BÁSICO DE ANDROID -->
+    <section id="vista-curso-android" class="detail-view" aria-labelledby="h-vista-android" tabindex="-1" hidden>
+      <div class="container">
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          <span class="pill pill-blue" style="margin-bottom: 0;">Próximo curso · Enfoque Android</span>
+        </div>
+        <article class="course-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="h-vista-android" style="margin-bottom: 0.25rem;">Uso básico de Android, lector de pantalla y apps diarias</h2>
+              <p class="muted" style="margin: 0;">Próximamente · En línea y 100% accesible desde Android.</p>
+            </div>
+          </div>
+          <p class="lead">
+            Un curso pensado para que aprendas a moverte en tu teléfono Android con total independencia, orden y seguridad, sin depender de una computadora.
+          </p>
+          <div class="card" style="box-shadow: none; margin-top: 1.25rem;">
+            <h3>¿Qué abarcará este curso?</h3>
+            <ul class="clean-list" style="margin-bottom: 0;">
+              <li>Configuración inicial y ajustes esenciales del lector de pantalla en Android.</li>
+              <li>Gestos fundamentales para navegar con rapidez y comodidad.</li>
+              <li>Manejo práctico de aplicaciones cotidianas: banca móvil, mensajería y trámites.</li>
+              <li>Instalación, actualización y gestión correcta de aplicaciones.</li>
+              <li>Limpieza adecuada de archivos innecesarios sin borrar información importante.</li>
+            </ul>
+          </div>
+          <div class="callout" style="margin-top: 1.25rem;">
+            <strong>Próximas fechas:</strong> este programa se encuentra en preparación. Mantente pendiente de esta página o del grupo de WhatsApp para conocer cuando abran las inscripciones.
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20me%20interesa%20recibir%20informaci%C3%B3n%20cuando%20abra%20el%20curso%20de%20Uso%20b%C3%A1sico%20de%20Android." target="_blank" rel="noopener noreferrer">
+              Pedir aviso por WhatsApp
+            </a>
+            <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- APARTADO DEDICADO: CREACIÓN DE PÁGINAS WEB -->
+    <section id="vista-curso-web" class="detail-view" aria-labelledby="h-vista-web" tabindex="-1" hidden>
+      <div class="container">
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          <span class="pill pill-blue" style="margin-bottom: 0;">Próximo curso · Enfoque Android</span>
+        </div>
+        <article class="course-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="h-vista-web" style="margin-bottom: 0.25rem;">Creación de páginas web</h2>
+              <p class="muted" style="margin: 0;">Próximamente · En línea y 100% accesible desde Android.</p>
+            </div>
+          </div>
+          <p class="lead">
+            Aprende paso a paso a construir y publicar tu propio sitio web para un proyecto personal, portafolio o pequeño negocio.
+          </p>
+          <div class="card" style="box-shadow: none; margin-top: 1.25rem;">
+            <h3>¿Qué abarcará este curso?</h3>
+            <ul class="clean-list" style="margin-bottom: 0;">
+              <li>Organización clara de secciones, menús y apartados dentro de una página web.</li>
+              <li>Diseño agradable para visitantes visuales y completamente accesible para lectores de pantalla.</li>
+              <li>Preparación y publicación de tu sitio en internet desde tu entorno de trabajo.</li>
+              <li>Buenas prácticas para mantener y actualizar tu página con facilidad.</li>
+            </ul>
+          </div>
+          <div class="callout" style="margin-top: 1.25rem;">
+            <strong>Próximas fechas:</strong> este programa se encuentra en preparación. Mantente pendiente de esta página o del grupo de WhatsApp para recibir aviso cuando abran inscripciones.
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20me%20interesa%20recibir%20informaci%C3%B3n%20cuando%20abra%20el%20curso%20de%20Creaci%C3%B3n%20de%20p%C3%A1ginas%20web." target="_blank" rel="noopener noreferrer">
+              Pedir aviso por WhatsApp
+            </a>
+            <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- APARTADO DEDICADO: EDICIÓN DE AUDIO Y VIDEO EN ANDROID -->
+    <section id="vista-curso-audio" class="detail-view" aria-labelledby="h-vista-audio" tabindex="-1" hidden>
+      <div class="container">
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          <span class="pill pill-blue" style="margin-bottom: 0;">Próximo curso · Enfoque Android</span>
+        </div>
+        <article class="course-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="h-vista-audio" style="margin-bottom: 0.25rem;">Edición de audio y video en Android</h2>
+              <p class="muted" style="margin: 0;">Próximamente · En línea y 100% accesible desde Android.</p>
+            </div>
+          </div>
+          <p class="lead">
+            Produce, edita y deja listos tus contenidos de audio y video directamente desde tu teléfono Android.
+          </p>
+          <div class="card" style="box-shadow: none; margin-top: 1.25rem;">
+            <h3>¿Qué abarcará este curso?</h3>
+            <ul class="clean-list" style="margin-bottom: 0;">
+              <li>Flujos y herramientas accesibles en Android para grabar con claridad.</li>
+              <li>Corte, edición y limpieza de ruido de fondo paso a paso.</li>
+              <li>Mezcla equilibrada de voces, efectos y música.</li>
+              <li>Exportación de audios y videos listos para compartir en redes o subir a YouTube.</li>
+            </ul>
+          </div>
+          <div class="callout" style="margin-top: 1.25rem;">
+            <strong>Próximas fechas:</strong> este programa se encuentra en preparación. Mantente pendiente de esta página o del grupo de WhatsApp para recibir aviso cuando abran inscripciones.
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20me%20interesa%20recibir%20informaci%C3%B3n%20cuando%20abra%20el%20curso%20de%20Edici%C3%B3n%20de%20audio%20y%20video%20en%20Android." target="_blank" rel="noopener noreferrer">
+              Pedir aviso por WhatsApp
+            </a>
+            <button type="button" class="btn btn-ghost" data-close-view data-return-section="proximos-cursos">← Volver a cursos</button>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -985,32 +1129,96 @@
         showToast(next === 'light' ? 'Modo claro activado.' : 'Modo oscuro activado.');
       });
 
-      /* Expandable course details panel */
-      var btnAbrir = document.getElementById('btn-abrir-curso');
-      var panelCurso = document.getElementById('panel-curso-ia');
-      var btnCerrar = document.getElementById('btn-cerrar-curso');
-      var btnCerrarAbajo = document.getElementById('btn-cerrar-curso-abajo');
+      /* Dedicated section / view switcher (hides main page completely) */
+      var mainView = document.getElementById('vista-principal');
+      var detailViews = Array.prototype.slice.call(document.querySelectorAll('.detail-view'));
+      var lastTrigger = null;
+      var activeViewId = null;
+      var hashToView = {
+        '#curso-ia': 'vista-curso-ia',
+        '#curso-android': 'vista-curso-android',
+        '#curso-web': 'vista-curso-web',
+        '#curso-audio': 'vista-curso-audio'
+      };
+      var viewToHash = {
+        'vista-curso-ia': '#curso-ia',
+        'vista-curso-android': '#curso-android',
+        'vista-curso-web': '#curso-web',
+        'vista-curso-audio': '#curso-audio'
+      };
 
-      function setCursoPanel(open) {
-        if (!panelCurso || !btnAbrir) return;
-        panelCurso.hidden = !open;
-        btnAbrir.setAttribute('aria-expanded', String(open));
-        btnAbrir.textContent = open ? 'Ocultar información' : 'Abrir más información';
-        if (open) {
-          panelCurso.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          panelCurso.focus({ preventScroll: true });
+      function showDetailView(viewId, trigger, updateHash) {
+        var target = document.getElementById(viewId);
+        if (!target || !mainView) return;
+        if (trigger) lastTrigger = trigger;
+        activeViewId = viewId;
+        mainView.hidden = true;
+        detailViews.forEach(function (v) { v.hidden = (v.id !== viewId); });
+        if (updateHash !== false && viewToHash[viewId] && location.hash !== viewToHash[viewId]) {
+          try { history.pushState({ viewId: viewId }, '', viewToHash[viewId]); } catch (e) {}
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        target.focus({ preventScroll: true });
+      }
+
+      function showMainView(returnSectionId, updateHash) {
+        if (!mainView) return;
+        var prevTrigger = lastTrigger;
+        activeViewId = null;
+        detailViews.forEach(function (v) { v.hidden = true; });
+        mainView.hidden = false;
+        if (updateHash !== false && hashToView[location.hash]) {
+          var nextHash = returnSectionId ? '#' + returnSectionId : '#inicio';
+          try { history.pushState({ viewId: null }, '', nextHash); } catch (e) {}
+        }
+        if (returnSectionId) {
+          var sec = document.getElementById(returnSectionId);
+          if (sec) {
+            sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+          if (prevTrigger && typeof prevTrigger.focus === 'function') {
+            prevTrigger.focus({ preventScroll: true });
+          }
+        } else if (prevTrigger && typeof prevTrigger.focus === 'function') {
+          prevTrigger.focus();
         } else {
-          btnAbrir.focus();
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
       }
 
-      if (btnAbrir && panelCurso) {
-        btnAbrir.addEventListener('click', function () {
-          setCursoPanel(panelCurso.hidden);
+      document.querySelectorAll('[data-open-view]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          showDetailView(el.getAttribute('data-open-view'), el, true);
+        });
+      });
+
+      document.querySelectorAll('[data-close-view]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showMainView(el.getAttribute('data-return-section') || null, true);
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        var mapped = hashToView[location.hash];
+        if (mapped) {
+          showDetailView(mapped, null, false);
+        } else if (activeViewId) {
+          var secId = location.hash ? location.hash.slice(1) : null;
+          showMainView(secId && document.getElementById(secId) ? secId : null, false);
+        }
+      });
+
+      if (hashToView[location.hash]) {
+        showDetailView(hashToView[location.hash], null, false);
+      }
+
+      var brandHome = document.getElementById('brand-home');
+      if (brandHome) {
+        brandHome.addEventListener('click', function () {
+          if (activeViewId) { lastTrigger = null; showMainView('inicio', false); }
         });
       }
-      if (btnCerrar) btnCerrar.addEventListener('click', function () { setCursoPanel(false); });
-      if (btnCerrarAbajo) btnCerrarAbajo.addEventListener('click', function () { setCursoPanel(false); });
 
       /* Responsive navigation */
       var mq = window.matchMedia('(min-width: 66rem)');
@@ -1032,8 +1240,8 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          if (panelCurso && !panelCurso.hidden) {
-            setCursoPanel(false);
+          if (activeViewId) {
+            showMainView(null, true);
           } else if (!mq.matches && navToggle.getAttribute('aria-expanded') === 'true') {
             navToggle.setAttribute('aria-expanded', 'false');
             navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
@@ -1046,6 +1254,12 @@
       var links = nav.querySelectorAll('a');
       links.forEach(function (link) {
         link.addEventListener('click', function () {
+          var href = link.getAttribute('href') || '';
+          var secId = href.charAt(0) === '#' ? href.slice(1) : null;
+          if (activeViewId) {
+            lastTrigger = null;
+            showMainView(secId, false);
+          }
           links.forEach(function (x) { x.removeAttribute('aria-current'); });
           link.setAttribute('aria-current', 'location');
           if (!mq.matches) {
