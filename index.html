@@ -1,14 +1,1098 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>blindfantasma.com — Próximamente</title>
+  <title>blindfantasma.com — Emmanuel el Fantasma | Cursos Accesibles en Android y Servicios Tecnológicos</title>
+  <meta name="description" content="Página oficial de los cursos y servicios tecnológicos impartidos por Emmanuel el Fantasma. Formación integral en inteligencia artificial y tecnología enfocada en Android, y desarrollo digital para todo público.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bf-theme-v3');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1323;
+      --surface: #11192e;
+      --surface-2: #17223d;
+      --surface-glass: rgba(13, 19, 35, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(96, 165, 250, 0.5);
+      --text: #f1f5f9;
+      --text-muted: #b6c2d6;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --emerald-soft: rgba(52, 211, 153, 0.13);
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-text: #fde68a;
+      --amber-border: rgba(251, 191, 36, 0.48);
+      --focus-ring: #ffdd00;
+      --focus-ink: #0b0c0c;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 6px 20px -8px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 60px -18px rgba(0, 0, 0, 0.72);
+      --container: 1160px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(29, 78, 216, 0.4);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-2: #047857;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --emerald-soft: rgba(4, 120, 87, 0.08);
+      --amber-soft: #fffbeb;
+      --amber-text: #78350f;
+      --amber-border: #d97706;
+      --shadow-sm: 0 6px 18px -8px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 20px 48px -18px rgba(15, 23, 42, 0.18);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-padding-top: 5.5rem;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.03rem;
+      line-height: 1.68;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, iframe { max-width: 100%; display: block; }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -120px;
+      z-index: 1000;
+      padding: 0.8rem 1.25rem;
+      background: var(--focus-ring);
+      color: var(--focus-ink);
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Sticky header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ctrl-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); }
+
+    .main-nav { width: 100%; }
+    .main-nav[hidden] { display: none; }
+
+    .nav-list {
+      list-style: none;
+      margin: 0.6rem 0 0;
+      padding: 0.6rem 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-list a:hover,
+    .nav-list a[aria-current="location"] {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    @media (min-width: 66rem) {
+      #nav-toggle { display: none; }
+      .header-inner { flex-wrap: nowrap; }
+      .main-nav { width: auto; display: block !important; }
+      .nav-list {
+        flex-direction: row;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        gap: 0.15rem;
+      }
+      .nav-list a { padding: 0.42rem 0.72rem; font-size: 0.89rem; }
+    }
+
+    /* Sections & typography */
+    section {
+      scroll-margin-top: 5.5rem;
+      padding-block: clamp(3rem, 6vw, 4.85rem);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-alt { background: var(--bg-elevated); }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); font-weight: 800; margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); font-weight: 800; margin-bottom: 0.8rem; }
+    h3 { font-size: 1.26rem; font-weight: 700; margin-bottom: 0.55rem; }
+    h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+
+    p { margin: 0 0 1rem; max-width: 72ch; }
+    .lead { font-size: clamp(1.06rem, 1.8vw, 1.2rem); color: var(--text-muted); max-width: 64ch; }
+    .muted { color: var(--text-muted); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      margin-bottom: 0.9rem;
+    }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--border-strong); }
+    .pill-green { background: var(--emerald-soft); color: var(--accent-2); border-color: rgba(52, 211, 153, 0.45); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.4rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.72rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px -6px rgba(37, 99, 235, 0.5);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: #ffffff; }
+
+    .btn-emerald {
+      background: var(--emerald-soft);
+      color: var(--accent-2);
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+    .btn-emerald:hover { background: rgba(52, 211, 153, 0.22); color: var(--accent-2); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(ellipse 65% 55% at 82% 16%, rgba(59, 130, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 12% 88%, rgba(16, 185, 129, 0.1), transparent 65%),
+        var(--bg);
+      padding-block: clamp(2.5rem, 5vw, 4.25rem);
+    }
+
+    .hero-grid { display: grid; gap: 2.25rem; align-items: center; }
+    @media (min-width: 58rem) { .hero-grid { grid-template-columns: 1.15fr 0.95fr; } }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.3rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .stat-val { display: block; font-size: 0.98rem; font-weight: 800; margin-top: 0.18rem; }
+
+    .hero-media {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .hero-media-footer {
+      padding: 1.1rem 1.3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Expandable full course panel (hidden until user clicks "Abrir más información") */
+    .course-panel {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.35rem);
+      box-shadow: var(--shadow-lg);
+    }
+    .course-panel[hidden] { display: none; }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+    }
+
+    /* Cards & grids */
+    .grid-2 { display: grid; gap: 1.35rem; grid-template-columns: 1fr; }
+    .grid-3 { display: grid; gap: 1.35rem; grid-template-columns: 1fr; }
+    @media (min-width: 46rem) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 58rem) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bio-article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3vw, 2.5rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bio-article p { max-width: 78ch; }
+
+    .callout {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1.05rem 1.25rem;
+      margin-block: 1.25rem;
+    }
+    .callout.green { border-left-color: var(--accent-2); }
+    .callout.amber { border-left-color: #f59e0b; background: var(--amber-soft); color: var(--amber-text); }
+
+    .clean-list { margin: 0.45rem 0 1rem; padding-left: 1.2rem; color: var(--text-muted); }
+    .clean-list li { margin-bottom: 0.42rem; }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      margin-top: 0.85rem;
+    }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Accordions */
+    details.accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    details.accordion:focus-within { border-color: var(--accent); }
+    details.accordion summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 48px;
+    }
+    details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.accordion[open] summary::after { content: "−"; }
+    details.accordion .accordion-body {
+      padding: 0.9rem 1.2rem 1.1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--focus-ring);
+      color: var(--focus-ink);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      max-width: min(92vw, 420px);
+      text-align: center;
+    }
+    .toast[hidden] { display: none; }
+
+    footer {
+      background: var(--surface);
+      padding-block: 2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Emmanuel el Fantasma</h1>
-    <p>Sitio en construcción. Muy pronto aquí encontrarás toda la información de nuestros cursos y servicios de tecnología accesible.</p>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>blindfantasma.com</span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="theme-toggle" aria-pressed="false">Tema claro</button>
+        <button type="button" class="ctrl-btn" id="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">Menú</button>
+      </div>
+
+      <nav id="menu-principal" class="main-nav" aria-label="Navegación principal" hidden>
+        <ul class="nav-list">
+          <li><a href="#inicio" aria-current="location">Inicio</a></li>
+          <li><a href="#quien-soy">Quién soy</a></li>
+          <li><a href="#proximos-cursos">Cursos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- 1. INICIO: RESUMEN DEL CURSO ACTUAL + BOTÓN "ABRIR MÁS INFORMACIÓN" -->
+    <section id="inicio" class="hero" aria-labelledby="h-inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="pill pill-amber">Inscripciones abiertas · Del 22 de diciembre al 2 de enero</span>
+            <h1 id="h-inicio">Curso en vivo: Inteligencia Artificial aplicada desde Android</h1>
+            <p class="lead">
+              Un curso todo en uno, práctico, ordenado y 100% accesible con lector de pantalla. Aprende a crear comerciales profesionales, avanzar paso a paso en programación con IA, trabajar con agentes, configurar un servidor VPS y montar tu propio chatbot de WhatsApp con n8n.
+            </p>
+
+            <div class="hero-stats" aria-label="Datos rápidos del curso">
+              <div class="stat">
+                <span class="stat-label">Inicio</span>
+                <span class="stat-val">Lunes 4 de enero</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Horario</span>
+                <span class="stat-val">2:00 a 4:00 p. m. (México)</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Inversión</span>
+                <span class="stat-val">$400 MXN / $20 USD</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-abrir-curso" aria-expanded="false" aria-controls="panel-curso-ia">
+                Abrir más información
+              </button>
+              <a class="btn btn-emerald" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+                Ir al grupo de WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Shure_MV7_microphone.jpg/1280px-Shure_MV7_microphone.jpg" alt="Fotografía real de un micrófono profesional Shure MV7 en estudio de grabación con luz verde encendida y fondo desenfocado oscuro">
+            <div class="hero-media-footer">
+              <div>
+                <strong style="display: block; font-size: 1.15rem;">Pago único: $400 MXN / $20 USD</strong>
+                <span class="muted" style="font-size: 0.86rem;">En línea · En vivo + grabaciones · Enfoque Android</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL DETALLADO DEL CURSO: SOLO SE MUESTRA AL PULSAR "ABRIR MÁS INFORMACIÓN" -->
+        <article id="panel-curso-ia" class="course-panel" aria-labelledby="h-panel-ia" tabindex="-1" hidden>
+          <div class="panel-header">
+            <div>
+              <span class="pill pill-blue" style="margin-bottom: 0.5rem;">Información completa del curso · Enfoque Android</span>
+              <h2 id="h-panel-ia" style="margin-bottom: 0.25rem;">Inteligencia Artificial aplicada (Todo en uno)</h2>
+              <p class="muted" style="margin: 0;">Inscripciones del 22 de diciembre al 2 de enero · Inicio: lunes 4 de enero, de 2:00 a 4:00 p. m., horario de México · Pago único: $400 MXN o $20 USD.</p>
+            </div>
+            <button type="button" class="ctrl-btn" id="btn-cerrar-curso">Cerrar información</button>
+          </div>
+
+          <p>
+            Este es el primer curso de la plataforma oficial <strong>blindfantasma.com</strong>. En lugar de dividir los temas en talleres sueltos, reúne en un solo programa ordenado las áreas más útiles de la inteligencia artificial aplicada, con ejemplos cotidianos, participación dinámica y <strong>suscripciones de apoyo de las herramientas de IA</strong> para realizar demostraciones reales durante las clases.
+          </p>
+          <p class="muted">
+            ¿No alcanzaste a inscribirte en esta ocasión? No te preocupes: más adelante abriremos nuevas fechas de este mismo curso.
+          </p>
+
+          <div class="grid-2" style="margin-top: 1.25rem;">
+            <div class="card" style="box-shadow: none;">
+              <h3>1. Edición y producción multimedia con Gemini 4</h3>
+              <ul class="clean-list">
+                <li>Comerciales y anuncios completos, radionovelas y series de audio.</li>
+                <li>Voces propias o sintéticas, música con IA y audiodescripción.</li>
+                <li>Contenido para YouTube y preparación para monetizar.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>2. Programación paso a paso con IA</h3>
+              <ul class="clean-list">
+                <li>Aplicaciones, páginas web y complementos para lectores de pantalla.</li>
+                <li>Trabajo ordenado dentro del entorno, límites claros y modularización de archivos.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>3. Multiagentes y flujo organizado</h3>
+              <ul class="clean-list">
+                <li>Coordinación de Claude y Gemini 4 con múltiples agentes en paralelo.</li>
+                <li>Uso práctico de habilidades, conectores y proyectos.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="box-shadow: none;">
+              <h3>4. Servidor VPS, n8n y chatbot de WhatsApp</h3>
+              <ul class="clean-list">
+                <li>Registro de dominio, configuración de servidor VPS, backend y APIs.</li>
+                <li>n8n conectado a base de datos de catálogo y chatbot con IA.</li>
+                <li>Prueba final en un servidor VPS real contratado específicamente para el curso.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout amber">
+            <strong>Transparencia sobre la programación:</strong> no prometemos que saldrás como programador profesional ni que dominarás el código de la nada en unos días. Aprenderás poco a poco con ayuda de la IA, comprendiendo cada concepto para saber pedir y revisar lo que construyes.
+          </div>
+
+          <p>
+            <strong>Todo lo que incluye tu inscripción:</strong> clases en vivo enfocadas en Android y 100% accesibles con lector de pantalla, grabaciones, tutoriales, materiales descargables, explicaciones detalladas en audio, chat privado de apoyo posterior al curso y llamadas cortas de refuerzo si realmente lo necesitas.
+          </p>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--border);">
+            <h3>Escucha la demostración real (6:26)</h3>
+            <p class="muted">
+              Este comercial se armó con el mismo método que aprenderás en el curso. En la versión publicada en GitHub Pages también incluiremos el enlace o reproductor de audio directo MP3.
+            </p>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/zORiLo3R1Tg"
+                title="Demostración de audio del curso de Inteligencia Artificial aplicada (6:26)"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <details class="accordion" style="margin-top: 1rem;">
+              <summary>Ver resumen del contenido del comercial</summary>
+              <div class="accordion-body">
+                <p style="margin: 0;">
+                  Explica cómo cada voz, filtro, efecto en estéreo y música se produjeron con el método del curso; incluye una demostración de 35 segundos en cabina, la explicación honesta de programación con IA, un ejemplo de multiagentes en paralelo, VPS, n8n y chatbot de WhatsApp, y cierra con fechas y costo ($400 MXN / $20 USD pago único).
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+              Inscribirme en el grupo de WhatsApp ($400 MXN / $20 USD)
+            </a>
+            <button type="button" class="btn btn-ghost" id="btn-cerrar-curso-abajo">Cerrar información</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ¿QUIÉN SOY? -->
+    <section id="quien-soy" class="section-alt" aria-labelledby="h-quien-soy">
+      <div class="container">
+        <span class="eyebrow">Página oficial</span>
+        <h2 id="h-quien-soy">¿Quién soy?</h2>
+
+        <article class="bio-article">
+          <p class="lead">
+            Esta es la página oficial de los cursos que imparto y de los servicios tecnológicos que ofrezco.
+          </p>
+
+          <p>
+            Soy Emmanuel el Fantasma. Me dedico a la impartición de cursos prácticos de tecnología accesible y al desarrollo de servicios digitales por encargo, entre ellos creación de páginas web con dominio propio, auditorías de accesibilidad e inclusión web, bases de datos, automatizaciones con n8n, chatbots de atención por WhatsApp con inteligencia artificial y aplicaciones a medida.
+          </p>
+
+          <p>
+            En las siguientes secciones presento la información detallada de los cursos actuales, los próximos programas en preparación y el catálogo de servicios disponibles.
+          </p>
+
+          <h3>Propósito y metodología</h3>
+          <p>
+            Este proyecto tiene un doble propósito: acercar formación tecnológica clara que permita a las personas ganar independencia en el uso de sus herramientas digitales y generar un ingreso independiente que sostenga el tiempo de preparación, los materiales y el acompañamiento a cada participante.
+          </p>
+          <p>
+            Con mi trabajo busco resolver dos problemas frecuentes en la oferta actual: la falta de accesibilidad en gran parte de los cursos de inteligencia artificial y la ausencia de orden o continuidad en varios programas accesibles. Por ello, estructuro cada curso en formato <strong>todo en uno</strong>, a un costo accesible, aplicando la inteligencia artificial a distintas áreas mediante ejemplos prácticos, sesiones organizadas y suscripciones de apoyo de las herramientas utilizadas durante las demostraciones.
+          </p>
+
+          <h3>Enfoque en Android</h3>
+          <p>
+            Considerando que muchas personas no cuentan con una computadora portátil o de escritorio, o no la utilizan de manera habitual, <strong>todos los cursos que imparto están dirigidos a Android</strong>. De este modo, los participantes trabajan desde un dispositivo que ya poseen y manejan con soltura, bajo una dinámica ordenada para que nadie quede excluido.
+          </p>
+
+          <h3>Resumen de cursos y servicios</h3>
+          <div class="grid-2" style="margin-block: 1rem;">
+            <div class="card" style="box-shadow: none;">
+              <span class="pill pill-blue" style="margin-bottom: 0.5rem;">Cursos en línea · Enfoque Android</span>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li>Inteligencia Artificial aplicada (curso actual, todo en uno).</li>
+                <li>Uso básico de Android, lector de pantalla y aplicaciones del día a día.</li>
+                <li>Creación de páginas web.</li>
+                <li>Edición de audio y video en Android.</li>
+              </ul>
+            </div>
+            <div class="card" style="box-shadow: none;">
+              <span class="pill pill-green" style="margin-bottom: 0.5rem;">Servicios · Todo público sin distinción</span>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li>Páginas web con dominio propio.</li>
+                <li>Auditoría de accesibilidad e inclusión web.</li>
+                <li>Bases de datos, automatización con n8n y chatbots por WhatsApp.</li>
+                <li>Aplicaciones a medida, con ajustes según las especificaciones de cada cliente.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout green">
+            <strong>Operación independiente y colaboraciones:</strong> ofrezco estos cursos y servicios de manera independiente y no cuento con financiamiento de fundaciones, asociaciones ni instituciones públicas o privadas; por este motivo tienen un costo. Las organizaciones o fundaciones interesadas en respaldar o financiar alguno de estos programas pueden enviarme un mensaje privado por WhatsApp.
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20me%20comunico%20en%20privado%20en%20representaci%C3%B3n%20de%20una%20organizaci%C3%B3n%20o%20fundaci%C3%B3n%20interesada%20en%20apoyar%20estos%20cursos." target="_blank" rel="noopener noreferrer">
+              Contacto privado para organizaciones y fundaciones
+            </a>
+            <a class="btn btn-ghost" href="#proximos-cursos">Ver próximos cursos</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+
+          <p class="muted" style="margin-top: 1.5rem; margin-bottom: 0;">
+            Invito a todas las personas a mantenerse pendientes de esta página, ya que se actualizará constantemente con nueva información sobre futuros cursos, nuevas fechas y nuevos servicios. Agradezco su interés y apoyo a este proyecto.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PRÓXIMOS CURSOS (ENFOQUE ANDROID) -->
+    <section id="proximos-cursos" aria-labelledby="h-proximos">
+      <div class="container">
+        <span class="pill pill-blue">Próximos cursos · Enfoque Android</span>
+        <h2 id="h-proximos">Más cursos en camino</h2>
+        <p class="lead">
+          El curso de Inteligencia Artificial aplicada es el primero de muchos. Cada programa está pensado como un curso completo, ordenado y accesible desde Android.
+        </p>
+
+        <div class="grid-3" style="margin-top: 1.25rem;">
+          <article class="card">
+            <h3>Uso básico de Android, lector de pantalla y apps diarias</h3>
+            <p class="muted">Aprende a moverte en tu teléfono Android con total independencia.</p>
+            <details class="accordion" style="margin-bottom: 0;">
+              <summary>Abrir más información</summary>
+              <div class="accordion-body">
+                <p style="margin: 0;">Configuración del lector de pantalla, gestos esenciales, manejo de aplicaciones cotidianas (banca móvil, mensajería, trámites), instalación y gestión correcta de apps, y limpieza adecuada de archivos innecesarios sin borrar lo importante.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="card">
+            <h3>Creación de páginas web</h3>
+            <p class="muted">Construye y publica tu propio sitio web paso a paso.</p>
+            <details class="accordion" style="margin-bottom: 0;">
+              <summary>Abrir más información</summary>
+              <div class="accordion-body">
+                <p style="margin: 0;">Cómo organizar secciones, lograr un diseño agradable para visitantes visuales y accesible para lectores de pantalla, y publicar tu página en internet para un proyecto personal, portafolio o negocio pequeño.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="card">
+            <h3>Edición de audio y video en Android</h3>
+            <p class="muted">Produce y deja listos tus contenidos directo desde el celular.</p>
+            <details class="accordion" style="margin-bottom: 0;">
+              <summary>Abrir más información</summary>
+              <div class="accordion-body">
+                <p style="margin: 0;">Flujos y herramientas accesibles en Android para grabar, cortar, limpiar ruido, mezclar voces y música, y preparar audios o videos listos para compartir o subir a redes y YouTube.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICIOS TECNOLÓGICOS (TODO PÚBLICO) -->
+    <section id="servicios" class="section-alt" aria-labelledby="h-servicios">
+      <div class="container">
+        <span class="pill pill-green">Abierto a todo público, sin distinción</span>
+        <h2 id="h-servicios">Servicios tecnológicos personalizados</h2>
+        <p class="lead">
+          A diferencia de los cursos, los servicios pueden contratarlos personas con o sin discapacidad, pequeños negocios, emprendimientos e instituciones. El costo se cotiza según el tamaño y las especificaciones de cada proyecto.
+        </p>
+
+        <div class="grid-2" style="margin-top: 1.35rem;">
+          <article class="card">
+            <h3>1. Páginas web con dominio propio</h3>
+            <p class="muted">
+              Sitios profesionales, atractivos para visitantes visuales y compatibles con NVDA, TalkBack y lectores de pantalla. Ideales para marcas, catálogos o instituciones.
+            </p>
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20con%20dominio%20propio." target="_blank" rel="noopener noreferrer">Cotizar página web</a>
+          </article>
+
+          <article class="card">
+            <h3>2. Auditoría de accesibilidad e inclusión web</h3>
+            <p class="muted">
+              Revisión técnica y pruebas reales con tecnologías de asistencia para detectar barreras y entregar un informe claro con mejoras concretas.
+            </p>
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20quiero%20cotizar%20una%20auditor%C3%ADa%20de%20accesibilidad%20web." target="_blank" rel="noopener noreferrer">Cotizar auditoría</a>
+          </article>
+
+          <article class="card">
+            <h3>3. Bases de datos, n8n y chatbots por WhatsApp</h3>
+            <p class="muted">
+              Infraestructura automatizada con n8n conectada a la base de datos de su negocio o tienda, con un chatbot de IA que atiende clientes por WhatsApp.
+            </p>
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20quiero%20cotizar%20automatizaci%C3%B3n%20con%20n8n%20y%20chatbot%20de%20WhatsApp." target="_blank" rel="noopener noreferrer">Cotizar automatización</a>
+          </article>
+
+          <article class="card">
+            <h3>4. Aplicaciones a medida</h3>
+            <p class="muted">
+              Soluciones adaptadas exactamente a su caso de uso. Por ejemplo, una app para una estación de radio en línea con reproductor en vivo, programación, contacto directo y redes sociales, con ajustes incluidos hasta que quede a su gusto.
+            </p>
+            <a class="btn btn-emerald" href="https://wa.me/529844315424?text=Hola%20Emmanuel,%20quiero%20cotizar%20una%20aplicaci%C3%B3n%20a%20medida." target="_blank" rel="noopener noreferrer">Cotizar aplicación</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PREGUNTAS FRECUENTES -->
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="container">
+        <span class="eyebrow">Informes</span>
+        <h2 id="h-faq">Preguntas frecuentes</h2>
+
+        <details class="accordion">
+          <summary>¿Necesito saber programar para entrar al curso de IA?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">No. Avanzamos poco a poco con ayuda de la inteligencia artificial, explicando cada concepto con orden y lenguaje claro. No prometemos convertirte en programador profesional en unos días, sino ayudarte a construir y entender proyectos útiles.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>¿Qué pasa si no alcanzo a inscribirme antes del 2 de enero?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">El curso de Inteligencia Artificial aplicada tendrá otras fechas más adelante. Únete al grupo de WhatsApp o guarda esta página para avisarte en cuanto abramos la siguiente edición.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>¿Necesito una computadora para tomar los cursos?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">No. Todos los cursos están enfocados en Android porque sabemos que muchas personas no cuentan con computadora o prefieren trabajar desde su teléfono.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>¿Las clases quedan grabadas?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">Sí. Además de las sesiones en vivo, tendrás grabaciones, tutoriales, materiales descargables, explicaciones en audio y un chat privado de apoyo posterior.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>¿Por qué tienen un costo los cursos y servicios?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">Trabajo de forma independiente y personal, sin financiamiento de fundaciones ni instituciones. El costo permite sostener las clases, las suscripciones de apoyo de IA para las demostraciones, el servidor real de pruebas y la atención dedicada.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>¿Los servicios son solo para personas con discapacidad visual?</summary>
+          <div class="accordion-body">
+            <p style="margin: 0;">No. Los servicios tecnológicos (páginas web, auditorías, automatización con n8n, chatbots y aplicaciones a medida) están abiertos a todo público sin distinción.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO Y AVISOS -->
+    <section id="contacto" class="section-alt" aria-labelledby="h-contacto">
+      <div class="container">
+        <span class="eyebrow">Atención directa</span>
+        <h2 id="h-contacto">Contacto y actualizaciones</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Atención directa y alianzas (WhatsApp)</h3>
+            <p class="muted">Cotizaciones de servicios, consultas generales y contacto privado para fundaciones u organizaciones interesadas en respaldar los programas de formación.</p>
+            <p style="font-weight: 800; font-size: 1.15rem;">+52 984 431 5424</p>
+            <div class="btn-row" style="margin-top: 0.75rem;">
+              <a class="btn btn-primary" href="https://wa.me/529844315424" target="_blank" rel="noopener noreferrer">Iniciar conversación</a>
+              <button type="button" class="btn btn-ghost" id="copy-phone">Copiar número</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Grupo oficial del curso de Inteligencia Artificial</h3>
+            <p class="muted">Inscripciones abiertas hasta el 2 de enero, resolución de dudas y avisos sobre próximas ediciones y nuevos programas de capacitación.</p>
+            <div class="btn-row" style="margin-top: 1.5rem;">
+              <a class="btn btn-primary" href="https://chat.whatsapp.com/FiWhg4kqjZBB7sgHL5RG38?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Ingresar al grupo</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout" style="margin-top: 1.5rem;">
+          <strong>Sobre notificaciones:</strong> GitHub Pages es un sitio estático gratuito, por lo que no envía notificaciones push nativas del navegador por sí solo. Hoy puedes recibir todos los avisos en el grupo de WhatsApp, y si más adelante lo deseas, podemos conectar un servicio gratuito externo como OneSignal.
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p style="margin: 0;">© <span id="anio">2026</span> Emmanuel el Fantasma — <strong>blindfantasma.com</strong>. Página oficial. · Fotografía de portada: <a href="https://commons.wikimedia.org/wiki/File:Shure_MV7_microphone.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons (CC BY 2.0)</a>.</p>
+      <a href="#contenido-principal">Volver al contenido principal</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var navToggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('menu-principal');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
+      }
+
+      function applyTheme(theme) {
+        doc.setAttribute('data-theme', theme);
+        var isLight = theme === 'light';
+        themeBtn.textContent = isLight ? 'Tema oscuro' : 'Tema claro';
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        try { localStorage.setItem('bf-theme-v3', theme); } catch (e) {}
+      }
+
+      applyTheme(doc.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'light' ? 'Modo claro activado.' : 'Modo oscuro activado.');
+      });
+
+      /* Expandable course details panel */
+      var btnAbrir = document.getElementById('btn-abrir-curso');
+      var panelCurso = document.getElementById('panel-curso-ia');
+      var btnCerrar = document.getElementById('btn-cerrar-curso');
+      var btnCerrarAbajo = document.getElementById('btn-cerrar-curso-abajo');
+
+      function setCursoPanel(open) {
+        if (!panelCurso || !btnAbrir) return;
+        panelCurso.hidden = !open;
+        btnAbrir.setAttribute('aria-expanded', String(open));
+        btnAbrir.textContent = open ? 'Ocultar información' : 'Abrir más información';
+        if (open) {
+          panelCurso.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          panelCurso.focus({ preventScroll: true });
+        } else {
+          btnAbrir.focus();
+        }
+      }
+
+      if (btnAbrir && panelCurso) {
+        btnAbrir.addEventListener('click', function () {
+          setCursoPanel(panelCurso.hidden);
+        });
+      }
+      if (btnCerrar) btnCerrar.addEventListener('click', function () { setCursoPanel(false); });
+      if (btnCerrarAbajo) btnCerrarAbajo.addEventListener('click', function () { setCursoPanel(false); });
+
+      /* Responsive navigation */
+      var mq = window.matchMedia('(min-width: 66rem)');
+      function syncNav() {
+        if (mq.matches) {
+          nav.hidden = false;
+          navToggle.setAttribute('aria-expanded', 'false');
+        } else if (navToggle.getAttribute('aria-expanded') !== 'true') {
+          nav.hidden = true;
+        }
+      }
+
+      navToggle.addEventListener('click', function () {
+        var open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        navToggle.setAttribute('aria-label', open ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
+        nav.hidden = open;
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (panelCurso && !panelCurso.hidden) {
+            setCursoPanel(false);
+          } else if (!mq.matches && navToggle.getAttribute('aria-expanded') === 'true') {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+            nav.hidden = true;
+            navToggle.focus();
+          }
+        }
+      });
+
+      var links = nav.querySelectorAll('a');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.forEach(function (x) { x.removeAttribute('aria-current'); });
+          link.setAttribute('aria-current', 'location');
+          if (!mq.matches) {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+            nav.hidden = true;
+          }
+        });
+      });
+
+      mq.addEventListener('change', syncNav);
+      syncNav();
+
+      var copyBtn = document.getElementById('copy-phone');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var phone = '+52 984 431 5424';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(phone).then(function () {
+              showToast('Número copiado: ' + phone);
+            }).catch(function () { fallbackCopy(phone); });
+          } else {
+            fallbackCopy(phone);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Número copiado: ' + text);
+        } catch (e) {
+          showToast('Copia manual: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      var anioEl = document.getElementById('anio');
+      if (anioEl) anioEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
 </body>
 </html>
